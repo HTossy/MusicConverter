@@ -1,0 +1,36 @@
+﻿<Page
+    x:Class="MusicConverter.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:MusicConverter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="421*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100"/>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="100"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock x:Name="lblSrcDir" Text="変換元フォルダ" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <TextBlock x:Name="lblDestDir" Text="変換先フォルダ" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <TextBox x:Name="txtSrcDir" Grid.Column="1" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" IsReadOnly="True" />
+        <TextBox x:Name="txtDestDir" Grid.Column="1" Grid.Row="1" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" IsReadOnly="True" />
+        <Button x:Name="btnSelectSrcDir" Content="..."  Grid.Column="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Click="btnSelectSrcDir_Click" />
+        <Button x:Name="btnSelectDestDir" Content="..."  Grid.Row="1" Grid.Column="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Click="btnSelectDestDir_Click"/>
+        <CheckBox x:Name="chkDeleteSrc" Content="元ファイルを削除" Grid.Row="2" Grid.ColumnSpan="3" VerticalAlignment="Center" HorizontalAlignment="Left" />
+        <ProgressBar x:Name="prgFileCount" Grid.Row="3" Grid.ColumnSpan="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" />
+        <TextBlock x:Name="txtPrgFileCount" Text="0 / 0" Grid.Column="2" Grid.Row="3" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <Button x:Name="btnConvert" Content="変換" Grid.Row="4" Grid.ColumnSpan="3" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Click="btnConvert_Click" Margin="10,10,10,10" />
+
+    </Grid>
+</Page>
